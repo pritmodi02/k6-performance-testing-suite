@@ -17,3 +17,11 @@ jobs:
         uses: grafana/k6-action@v0.3.1
         with:
           filename: scripts/load-test.js
+
+      - name: Upload k6 HTML Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k6-html-report
+          path: summary.html
+          retention-days: 14
